@@ -1,6 +1,6 @@
-<p><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="art/valley-phone-day.svg"><source media="(max-width: 600px)" srcset="art/valley-phone-night.svg"><source media="(prefers-color-scheme: light)" srcset="art/valley-day.svg"><img src="art/valley-night.svg" width="100%" alt="A Himalayan valley with a river, a stone viaduct and a toy train. Yellow road sign: Abhigyan, I build software that decides."></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="https://abhigyan-valley.vercel.app/valley-phone.svg"><img src="https://abhigyan-valley.vercel.app/valley.svg" width="100%" alt="A Himalayan valley with a river, a stone viaduct and a toy train. Yellow road sign: Abhigyan, I build software that decides."></picture></p>
 
-The peaks are my last twelve months on GitHub: a busier month makes a higher one.
+That is Manali right now. The picture is drawn when you open this page: the sun and the moon are where they really are, and if it snows there, it snows here. The peaks are my last twelve months on GitHub, and a busier month makes a higher one. [How it works](live)
 
 I'm a second-year computer science student at BMSIT in Bengaluru, looking for a **software engineering internship in applied AI or systems**.
 
@@ -11,10 +11,10 @@ I build my bigger projects by directing AI coding agents: I decide what gets bui
 ## Four projects, one question each
 
 <p>
-<a href="https://github.com/abhigyan24-ops/Orchestrator"><picture><source media="(prefers-color-scheme: light)" srcset="art/orchestrator-day.svg"><img src="art/orchestrator-night.svg" width="418" alt="Orchestrator: can code written by free AI be merged? Walkers reach a rope bridge through two gates, Tests and Review. One crosses, one is sent back."></picture></a>
-<a href="https://github.com/abhigyan24-ops/hunch-attention-twin"><picture><source media="(prefers-color-scheme: light)" srcset="art/hunch-day.svg"><img src="art/hunch-night.svg" width="418" alt="Hunch: can this notification wait until later? Birds wait on a wire. The one with a one-time code flies to the tent at once."></picture></a>
-<a href="https://github.com/abhigyan24-ops/MetGo"><picture><source media="(prefers-color-scheme: light)" srcset="art/metgo-day.svg"><img src="art/metgo-night.svg" width="418" alt="MetGo: which trains are fit to run tomorrow? Two run past green signals, one with an expired certificate stays."></picture></a>
-<a href="https://github.com/abhigyan24-ops/26sih264"><picture><source media="(prefers-color-scheme: light)" srcset="art/casenexus-day.svg"><img src="art/casenexus-night.svg" width="418" alt="CaseNexus: are two offices on the same case? Two rivers meet and their paper boats turn out to be the same case."></picture></a>
+<a href="https://github.com/abhigyan24-ops/Orchestrator"><picture><img src="https://abhigyan-valley.vercel.app/orchestrator.svg" width="418" alt="Orchestrator: can code written by free AI be merged? Walkers reach a rope bridge through two gates, Tests and Review. One crosses, one is sent back."></picture></a>
+<a href="https://github.com/abhigyan24-ops/hunch-attention-twin"><picture><img src="https://abhigyan-valley.vercel.app/hunch.svg" width="418" alt="Hunch: can this notification wait until later? Birds wait on a wire. The one with a one-time code flies to the tent at once."></picture></a>
+<a href="https://github.com/abhigyan24-ops/MetGo"><picture><img src="https://abhigyan-valley.vercel.app/metgo.svg" width="418" alt="MetGo: which trains are fit to run tomorrow? Two run past green signals, one with an expired certificate stays."></picture></a>
+<a href="https://github.com/abhigyan24-ops/26sih264"><picture><img src="https://abhigyan-valley.vercel.app/casenexus.svg" width="418" alt="CaseNexus: are two offices on the same case? Two rivers meet and their paper boats turn out to be the same case."></picture></a>
 </p>
 
 - **Orchestrator** is a software team made of free AI models. It plans a feature with you, then writes, tests, reviews and repairs it. [Watch a recorded job](https://abhigyan24-ops.github.io/Orchestrator/) or read about [the experiment that failed](https://github.com/abhigyan24-ops/Orchestrator/blob/HEAD/docs/PICKER.md).
@@ -67,4 +67,4 @@ Nine of my pull requests are part of projects I didn't start.
 | [AccountSafe](https://github.com/pankaj-bind/AccountSafe) | [Locks itself after 15 idle minutes](https://github.com/pankaj-bind/AccountSafe/pull/86) |
 | [PiperChat](https://github.com/chthonn/PiperChat01) | [Environment settings that work with Vite](https://github.com/chthonn/PiperChat01/pull/35) |
 
-<sub>Lettering set in <a href="https://github.com/github/mona-sans">Mona Sans</a>.</sub>
+<sub>Weather by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Lettering set in <a href="https://github.com/github/mona-sans">Mona Sans</a>.</sub>
