@@ -11,10 +11,10 @@ I build my bigger projects by directing AI coding agents: I decide what gets bui
 ## Four projects, one question each
 
 <p>
-<a href="https://github.com/abhigyan24-ops/Orchestrator"><picture><img src="https://abhigyan-valley.vercel.app/orchestrator.svg" width="418" alt="Orchestrator: can code written by free AI be merged? Walkers reach a rope bridge through two gates, Tests and Review. One crosses, one is sent back."></picture></a>
-<a href="https://github.com/abhigyan24-ops/hunch-attention-twin"><picture><img src="https://abhigyan-valley.vercel.app/hunch.svg" width="418" alt="Hunch: can this notification wait until later? Birds wait on a wire. The one with a one-time code flies to the tent at once."></picture></a>
-<a href="https://github.com/abhigyan24-ops/MetGo"><picture><img src="https://abhigyan-valley.vercel.app/metgo.svg" width="418" alt="MetGo: which trains are fit to run tomorrow? Two run past green signals, one with an expired certificate stays."></picture></a>
-<a href="https://github.com/abhigyan24-ops/26sih264"><picture><img src="https://abhigyan-valley.vercel.app/casenexus.svg" width="418" alt="CaseNexus: are two offices on the same case? Two rivers meet and their paper boats turn out to be the same case."></picture></a>
+<a href="https://github.com/abhigyan24-ops/Orchestrator"><picture><img src="https://abhigyan-valley.vercel.app/orchestrator.svg" width="408" alt="Orchestrator: can code written by free AI be merged? Walkers reach a rope bridge through two gates, Tests and Review. One crosses, one is sent back."></picture></a>
+<a href="https://github.com/abhigyan24-ops/hunch-attention-twin"><picture><img src="https://abhigyan-valley.vercel.app/hunch.svg" width="408" alt="Hunch: can this notification wait until later? Birds wait on a wire. The one with a one-time code flies to the tent at once."></picture></a>
+<a href="https://github.com/abhigyan24-ops/MetGo"><picture><img src="https://abhigyan-valley.vercel.app/metgo.svg" width="408" alt="MetGo: which trains are fit to run tomorrow? Two run past green signals, one with an expired certificate stays."></picture></a>
+<a href="https://github.com/abhigyan24-ops/26sih264"><picture><img src="https://abhigyan-valley.vercel.app/casenexus.svg" width="408" alt="CaseNexus: are two offices on the same case? Two rivers meet and their paper boats turn out to be the same case."></picture></a>
 </p>
 
 - **Orchestrator** is a software team made of free AI models. It plans a feature with you, then writes, tests, reviews and repairs it. [Watch a recorded job](https://abhigyan24-ops.github.io/Orchestrator/) or read about [the experiment that failed](https://github.com/abhigyan24-ops/Orchestrator/blob/HEAD/docs/PICKER.md).

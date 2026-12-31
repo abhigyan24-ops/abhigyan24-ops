@@ -54,7 +54,7 @@ export function valley(m, months, phone = false) {
   out.push(line(c.timber2, 5, `M622 680V528`), flags(622, 532, 1003, 500, 40, c, 17));
   out.push(dark > 0.55 ? tent(566, 668, 86, c, dark) : hiker(566, 672, 72, c));
   out.push(weather(W, phone ? 960 : H, m, dice(24)));
-  out.push(stone(phone ? 1086 : 1110, phone ? 696 : 664, m));
+  out.push(stone(phone ? 1086 : 1110, phone ? 676 : 664, m));
   if (phone) out.push(sign(822, 926, 500, 206, c, [["ABHIGYAN", 0.59, 112, "name"], ["I BUILD SOFTWARE THAT DECIDES", 0.85, 32, "line"]], { snow: white, top: false }));
   const now = [PLACE.name, m.temperature == null ? "" : Math.round(m.temperature) + "°C", m.clock].filter(Boolean).join(", ");
   return picture(box, `A Himalayan valley ${m.clock ? `as it looks right now. ${now}` : "with a train crossing a stone bridge"}. Yellow road sign: Abhigyan, I build software that decides.`, out.join(""), `.train{animation:train 26s linear -7s infinite}@keyframes train{from{transform:none}78%,to{transform:translateX(${n(go)}px)}}`);
