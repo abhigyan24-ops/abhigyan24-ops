@@ -1,0 +1,4 @@
+{
+  "rewrites": [{ "source": "/:name.svg", "destination": "/api/picture?name=:name" }],
+  "redirects": [{ "source": "/", "destination": "https://github.com/abhigyan24-ops", "permanent": false }]
+}
