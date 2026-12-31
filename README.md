@@ -38,20 +38,6 @@ I make tools that work out who does what, and when. I build the bigger ones by d
 
 Smaller things: [ScopeWise](https://github.com/abhigyan24-ops/ScopeWise), a team project that measures what one correct AI answer costs. [Legalese](https://legalese-nu.vercel.app/landing), a game that teaches children in India their legal rights. [TripSaathi](https://github.com/abhigyan24-ops/tripSaathi), which turns a group chat into a trip plan.
 
-## Your move
-
-Play Connect Four against one of my robots. Click a yellow number, then press **Create** on the page that opens. The robot answers in about half a minute and tells you why it played there. Everyone shares this board, so the next visitor carries on where you stopped.
-
-<!-- board -->
-<p><img src="game/left.svg" width="15%" align="top" alt=""><a href="https://github.com/abhigyan24-ops/abhigyan24-ops/issues/new?title=drop%201&body=Press%20Create%20below%20to%20drop%20your%20block.%20The%20robot%20answers%20here%20in%20about%20half%20a%20minute."><img src="game/1.svg" width="10%" align="top" alt="Drop a block in column 1"></a><a href="https://github.com/abhigyan24-ops/abhigyan24-ops/issues/new?title=drop%202&body=Press%20Create%20below%20to%20drop%20your%20block.%20The%20robot%20answers%20here%20in%20about%20half%20a%20minute."><img src="game/2.svg" width="10%" align="top" alt="Drop a block in column 2"></a><a href="https://github.com/abhigyan24-ops/abhigyan24-ops/issues/new?title=drop%203&body=Press%20Create%20below%20to%20drop%20your%20block.%20The%20robot%20answers%20here%20in%20about%20half%20a%20minute."><img src="game/3.svg" width="10%" align="top" alt="Drop a block in column 3"></a><a href="https://github.com/abhigyan24-ops/abhigyan24-ops/issues/new?title=drop%204&body=Press%20Create%20below%20to%20drop%20your%20block.%20The%20robot%20answers%20here%20in%20about%20half%20a%20minute."><img src="game/4.svg" width="10%" align="top" alt="Drop a block in column 4"></a><a href="https://github.com/abhigyan24-ops/abhigyan24-ops/issues/new?title=drop%205&body=Press%20Create%20below%20to%20drop%20your%20block.%20The%20robot%20answers%20here%20in%20about%20half%20a%20minute."><img src="game/5.svg" width="10%" align="top" alt="Drop a block in column 5"></a><a href="https://github.com/abhigyan24-ops/abhigyan24-ops/issues/new?title=drop%206&body=Press%20Create%20below%20to%20drop%20your%20block.%20The%20robot%20answers%20here%20in%20about%20half%20a%20minute."><img src="game/6.svg" width="10%" align="top" alt="Drop a block in column 6"></a><a href="https://github.com/abhigyan24-ops/abhigyan24-ops/issues/new?title=drop%207&body=Press%20Create%20below%20to%20drop%20your%20block.%20The%20robot%20answers%20here%20in%20about%20half%20a%20minute."><img src="game/7.svg" width="10%" align="top" alt="Drop a block in column 7"></a><img src="game/right.svg" width="15%" align="top" alt=""><br><img src="game/board-0.svg" width="100%" align="top" alt="The board from the bottom up. column 1: empty; column 2: empty; column 3: empty; column 4: empty; column 5: empty; column 6: empty; column 7: empty."></p>
-
-Nobody has played yet. The first block is yours.
-
-**Visitors 0, robot 0**.
-<!-- /board -->
-
-The bars under the board show how good each column looked to the robot. Blue is the one it chose, and a cross means that column would have let you win. It looks only four moves ahead, so it can be beaten.
-
 ## Merged into other people's projects
 
 Nine of my pull requests are part of projects I didn't start.
