@@ -11,4 +11,4 @@ pack() {
  ls -l out/$1.avif
 }
 node bar.mjs out
-for s in winter spring summer autumn; do python film.py $s; wait; { pack $s 54 wide; pack $s 42 phone; } & done; wait
+for s in winter spring summer autumn; do python film.py $s; wait; { pack $s $([ $s = winter ] && echo 54 || echo 48) wide; pack $s 42 phone; } & done; wait
