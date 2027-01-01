@@ -23,7 +23,7 @@ def frame(eye,look,focal,hour,phase,w,h,ss=1,mist=1.,moonup=1.,rows=40,**k):
     night=max(0,min(1,(-s[1]-.05)/.20)); expo=k.get('expo') or (.62*(1-night)+5.6*night**1.4)*(1+.55*math.exp(-((s[1]+.02)/.09)**2))
     out=DEV.create_buffer(size=w*h*16,usage=BU.STORAGE|BU.COPY_SRC)
     for y in range(0,h,rows):
-        U=np.array([*eye,focal,*r,ss,*up,0,*f,0,*s,0,*mo,0,w,h,y,min(rows,h-y),phase,mist,expo,-(280.16+360.9856235*d)%360*RAD,k.get('snow',3750),night**.7,0,night*moonup],np.float32)
+        U=np.array([*eye,focal,*r,ss,*up,0,*f,0,*s,k.get('cover',.5)*(1-.55*night)*(1-.25*math.exp(-((s[1]-.3)/.2)**2)),*mo,0,w,h,y,min(rows,h-y),phase,mist,expo,-(280.16+360.9856235*d)%360*RAD,k.get('snow',3750),night**.7,0,night*moonup],np.float32)
         ub=DEV.create_buffer_with_data(data=U,usage=BU.UNIFORM)
         bg=DEV.create_bind_group(layout=PIPE.get_bind_group_layout(0),entries=[{'binding':i,'resource':{'buffer':b,'offset':0,'size':b.size}} for i,b in enumerate((ub,bH,bB,bS,out))])
         e=DEV.create_command_encoder(); p=e.begin_compute_pass(); p.set_pipeline(PIPE); p.set_bind_group(0,bg); p.dispatch_workgroups((w+7)//8,(rows+7)//8); p.end(); Q.submit([e.finish()]); Q.on_submitted_work_done_sync()
