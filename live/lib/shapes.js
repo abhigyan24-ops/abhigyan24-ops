@@ -128,7 +128,7 @@ export function cloud(x, y, w, colour) {
 }
 export const bird = (x, y, s, colour) => fill(colour, `M${n(x)} ${n(y)}q${n(-s * 0.5)} ${n(-s * 0.5)} ${n(-s)} ${n(-s * 0.12)}q${n(s * 0.5)} ${n(-s * 0.12)} ${n(s)} ${n(s * 0.32)}q${n(s * 0.5)} ${n(-s * 0.44)} ${n(s)} ${n(-s * 0.32)}q${n(-s * 0.5)} ${n(-s * 0.38)} ${n(-s)} ${n(s * 0.12)}z`);
 
-export function words(text, x, y, size, colour, font = "line", align = "middle") {
+export function words(text, x, y, size, colour, font = "text", align = "middle") {
   const { glyphs, kern } = LETTERS[font], k = size / 1000;
   let long = 0;
   const spots = [...text].map((ch, i) => { long += kern[text[i - 1] + ch] || 0; const p = long; long += glyphs[ch][0]; return [ch, p]; });
@@ -136,24 +136,8 @@ export function words(text, x, y, size, colour, font = "line", align = "middle")
   return `<g fill="${colour}" transform="translate(${n(x0)} ${n(y)}) scale(${k.toFixed(4)})">${spots.filter(([ch]) => glyphs[ch][1]).map(([ch, p]) => `<path transform="translate(${p})" d="${glyphs[ch][1]}"/>`).join("")}</g>`;
 }
 
-/** The yellow stone the Border Roads Organisation puts along mountain highways. */
-export function sign(x, y, w, h, c, texts, { snow = 0, top = true } = {}) {
-  const d = w * 0.05, foot = h * 0.12, t = y - foot - h, L = x - w / 2, R = x + w / 2, ph = w * 0.27, pw = w * 0.26, box = (a, b, e, f) => poly([[a, b], [e, b], [e, f], [a, f]]);
-  let out = fill(c.sign2, poly([[R + w * 0.07, y - foot], [R + w * 0.07 + d, y - foot - d * 0.5], [R + w * 0.07 + d, y - d * 0.5], [R + w * 0.07, y]]) + poly([[R, t], [R + d, t - d * 0.5], [R + d, y - foot], [R, y - foot]]));
-  out += fill(c.sign, box(L - w * 0.07, y - foot, R + w * 0.07, y));
-  if (top) {
-    const e = w * 0.018;
-    out += fill(c.sign2, poly([[x - pw - e * 1.4, t], [x, t - ph - e * 1.3], [x + pw + e * 1.4, t]])) + fill(c.blue, poly([[x - pw, t], [x, t - ph], [x + pw, t]]));
-    out += fill(c.white, poly([[x, t - ph], [x + pw * 0.5, t - ph * 0.5], [x + pw * 0.27, t - ph * 0.6], [x + pw * 0.1, t - ph * 0.38], [x - pw * 0.08, t - ph * 0.58], [x - pw * 0.28, t - ph * 0.4], [x - pw * 0.5, t - ph * 0.5]]));
-    out += fill(c.red, poly([[x - pw, t], [x - pw * 0.8, t - ph * 0.2], [x + pw * 0.8, t - ph * 0.2], [x + pw, t]]));
-  }
-  out += fill(c.sign, box(L, t, R, y - foot + 0.5)) + `<rect x="${n(L + w * 0.024)}" y="${n(t + w * 0.024)}" width="${n(w * 0.952)}" height="${n(h - w * 0.048)}" fill="none" stroke="${c.ink}" stroke-width="${n(w * 0.009)}"/>`;
-  if (snow > 0.2) {
-    const s = w * 0.03, cap = (a, b, yy) => fill(c.snow, `M${n(a - s * 0.3)} ${n(yy + s * 0.45)}q0 ${n(-s * 1.5)} ${n(s)} ${n(-s * 1.4)}H${n(b - s)}q${n(s * 1.3)} 0 ${n(s * 1.3)} ${n(s * 1.4)}q${n(-s)} ${n(s * 0.5)} ${n(-s * 2)} 0t${n(-s * 1.8)} 0t${n(-s * 1.6)} 0z`);
-    out += top ? cap(L, x - pw - w * 0.02, t) + cap(x + pw + w * 0.02, R + d * 0.7, t) : cap(L, R + d * 0.7, t);
-  }
-  return out + texts.map(([text, at, size, font]) => words(text, x, t + h * at, size, c.ink, font)).join("");
-}
+/** How wide a text will be. */
+export const wide = (text, size, font = "text") => [...text].reduce((sum, ch, i) => sum + LETTERS[font].glyphs[ch][0] + (LETTERS[font].kern[text[i - 1] + ch] || 0), 0) * (size / 1000);
 
 /** Kath-kuni: layers of timber and stone, a wooden balcony, a slate roof. */
 export function house(x, y, w, c, dark, { tower = false, id = 0 } = {}) {

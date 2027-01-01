@@ -1,6 +1,6 @@
 // Where the sun and moon are over the valley, and what that does to every colour in the picture.
 
-export const PLACE = { name: "MANALI", lat: 32.24, lon: 77.19, zone: "Asia/Kolkata" };
+export const PLACE = { lat: 32.24, lon: 77.19, zone: "Asia/Kolkata" };
 const RAD = Math.PI / 180, TILT = 23.4397 * RAD;
 const days = (date) => date / 864e5 - 10957.5; // days since noon on 1 January 2000
 const { sin, cos, tan, asin, atan2, acos, max, min } = Math;
@@ -67,6 +67,5 @@ export function moment(date, weather = {}) {
     c = { ...c, grass: mix(c.grass, lie, 0.93 * white), grass2: mix(c.grass2, shade, 0.9 * white), grass3: mix(c.grass3, c.snow, 0.9 * white), slate: mix(c.slate, lie, 0.8 * white), hill: mix(c.hill, shade, 0.3 * white), mid: mix(c.mid, shade, 0.34 * white), mid2: mix(c.mid2, shade, 0.26 * white) };
   }
   const dark = max(0, min(1, (2 - s.alt) / 8));
-  const clock = new Intl.DateTimeFormat("en-US", { timeZone: PLACE.zone, hour: "numeric", minute: "2-digit" }).format(date);
-  return { c, sun: s, moon: m, sky, dark, white, stars: max(0, min(1, (-5 - s.alt) / 7)) * (1 - dull * 1.5 > 0 ? 1 - dull * 1.5 : 0), clock, temperature: weather.temperature, wind: weather.wind ?? 6, lit: (s.alt > -4 ? s.east : m.east) >= 0 ? "left" : "right" };
+  return { c, date: new Date(date), sun: s, moon: m, sky, dark, white, stars: max(0, min(1, (-5 - s.alt) / 7)) * (1 - dull * 1.5 > 0 ? 1 - dull * 1.5 : 0), temperature: weather.temperature, wind: weather.wind ?? 6, lit: (s.alt > -4 ? s.east : m.east) >= 0 ? "left" : "right" };
 }

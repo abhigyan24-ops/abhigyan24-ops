@@ -1,6 +1,7 @@
 // The opening picture. The snow range is the last twelve months on GitHub: the busier the month, the higher the peak.
-import { at, bird, boulder, cloud, dice, fill, flags, forest, ground, heavens, hiker, house, jag, n, peak, picture, poly, river, scatter, sign, tent, train, viaduct, weather, words, line } from "./shapes.js";
-import { PLACE } from "./light.js";
+import { at, bird, boulder, cloud, dice, fill, flags, forest, ground, heavens, hiker, house, jag, line, n, peak, picture, poly, river, scatter, tent, train, viaduct, weather } from "./shapes.js";
+import { glider, temple } from "./temple.js";
+import { clock, today } from "./today.js";
 
 export function range(months, m, { x0 = 40, x1 = 1165, low = 470, tall = 330 } = {}) {
   const top = Math.max(...months, 1), gap = (x1 - x0) / (months.length - 1), { c } = m;
@@ -11,12 +12,13 @@ export const drift = (body, a, b, time, delay = 0) => `<g class="drift" style="-
 
 export function valley(m, months, phone = false) {
   const { c, dark, white } = m, W = 1200, H = 680, snow = white > 0.2 ? c.snow : "", busy = { clear: 0, cloudy: 2, overcast: 5, rain: 5, snow: 4, fog: 3 }[m.sky];
-  const box = phone ? [500, 40, 660, 900] : [0, 0, W, H];
+  const box = phone ? [500, 40, 660, 850] : [0, 0, W, H + 128];
   const out = [heavens(W, 430, m, dice(3), { high: phone ? 110 : 84, floor: 345 })];
   // clouds cross the whole sky and come round again
   [[150, 118, 190, 150], [560, 82, 150, 210], [900, 150, 230, 180], [340, 196, 250, 160], [700, 210, 280, 190], [80, 70, 260, 230], [1000, 90, 300, 240]].slice(0, 2 + busy).forEach(([x, y, w, t], i) => out.push(drift(cloud(0, y, w, i % 2 ? c.cloud : c.cloud2), -w, W + 20, t, -t * ((x + w) / (W + w)))));
   out.push(range(months, m));
   if (m.sun.alt > -2 && m.sky !== "rain" && m.sky !== "snow") out.push(drift(bird(0, 214, 15, c.rock2) + bird(38, 196, 11, c.rock2) + bird(70, 222, 9, c.rock2), 380, 1260, 70, -14));
+  if (m.sun.alt > 0 && m.sky !== "rain" && m.sky !== "snow" && m.sky !== "fog") [[258, 26, [c.red, c.sign], 118, -50], [150, 19, [c.blue, c.white], 150, -92], [322, 15, [c.green, c.sign2], 176, -30]].forEach(([y, s, tones, t, late]) => out.push(drift(glider(0, y, s, c, tones), -60, W + 60, t, late)));
   const far = jag([[-10, 340], [90, 322], [240, 378], [360, 364], [520, 416], [660, 442], [790, 456]], 0.11, dice(5)), farR = jag([[690, 458], [830, 430], [940, 406], [1050, 360], [1130, 342], [1210, 318]], 0.11, dice(6));
   out.push(ground(far, 640, c.far), ground(farR, 640, c.far2));
   out.push(drift(cloud(0, 426, 230, c.cloud), 120, 700, 190, -110));
@@ -28,7 +30,7 @@ export function valley(m, months, phone = false) {
   out.push(ground(floor, 1010, c.grass2));
   const deck = 474, T = train(c, dark, 4, 1.12), start = 420, end = 1006, go = end - start + T.length;
   out.push(river([[741, 512, 22], [741, 540, 34], [744, 572, 48]], c, dice(20), { streaks: 4, bank: "" }));
-  out.push(`<clipPath id="line"><path d="M${start} 380H${end}V${deck}H${start}z"/></clipPath><g clip-path="url(#line)"><g transform="translate(${start} ${deck - 3})"><g class="train">${T.art}</g></g></g>`);
+  out.push(`<clipPath id="line"><path d="M${start + 52} 380H${end}V${deck}H${start + 52}z"/></clipPath><g clip-path="url(#line)"><g transform="translate(${start} ${deck - 3})"><g class="train">${T.art}</g></g></g>`);
   out.push(`<clipPath id="feet"><path d="${poly([[start, 380], [1015, 380], ...floor.filter((q) => q[0] > 400 && q[0] < 1100).map(([x, y]) => [x, y + 12]).reverse()])}"/></clipPath><g clip-path="url(#feet)">${viaduct(start, 1010, deck, floor, c, { span: 49, snow: white })}</g>`);
   const right = jag([[960, 560], [985, 470], [1010, 430], [1090, 416], [1210, 384]], 0.05, dice(13));
   out.push(ground(right, 1010, c.hill), scatter(right.slice(14), 560, dice(14), c.hill2, 70, 26));
@@ -46,22 +48,19 @@ export function valley(m, months, phone = false) {
   const nearL = jag([[-10, 580], [160, 570], [380, 592], [520, 616], [600, 654], [650, 700], [700, 1010]], 0.03, dice(21));
   out.push(ground(nearL, 1010, c.grass));
   if (!snow) { const r = dice(22); let d = ""; for (let i = 0; i < 34; i++) { const left = i < 16, x = left ? r.in(505, 590) : r.in(960, 1190), y = left ? r.in(640, 674) : r.in(662, 678); d += `M${n(x)} ${n(y)}l3-11 2 8 4-10 1 13z`; } out.push(fill(c.grass2, d)); }
+  // the temple among the cedars, and a path of flat stones to its steps
   if (!phone) {
-    out.push(fill(c.road, "M-10 700V640Q240 624 440 660T610 700z") + fill(c.white, [...Array(7)].map((_, i) => { const x = 10 + i * 84; return `M${x} ${n(660 + (x / 100) ** 2 * 0.6)}l36 1.4v4l-36-1.4z`; }).join("")));
-    out.push(forest([[-20, 636], [70, 634]], [190, 256], 42, dice(23), c.wood, c.wood2, { snow }));
-    out.push(sign(280, 664, 366, 196, c, [["ABHIGYAN", 0.53, 82, "name"], ["I BUILD SOFTWARE THAT DECIDES", 0.8, 23.4, "line"]], { snow: white }));
+    out.push(forest([[-20, 612], [500, 622]], [120, 205], 34, dice(25), c.hill2, c.wood, { snow }), forest([[20, 630], [150, 628]], [250, 330], 62, dice(26), c.wood, c.wood2, { snow }), forest([[392, 634], [470, 640]], [210, 268], 64, dice(27), c.wood, c.wood2, { snow }));
+    out.push(ground(jag([[-10, 622], [150, 614], [330, 618], [480, 634], [600, 668], [650, 700]], 0.02, dice(28)), 1010, c.grass));
+    const r = dice(29);
+    out.push([...Array(15)].map((_, i) => { const t = i / 14, w = 17 + 24 * t; return fill(i % 3 ? c.stone : c.stone2, `M${n(272 + 190 * t * t + r.in(-9, 9))} ${n(641 + 40 * t)}q${n(w / 2)} ${n(-w * 0.16)} ${n(w)} 0q${n(-w * 0.1)} ${n(w * 0.24)} ${n(-w / 2)} ${n(w * 0.22)}t${n(-w / 2)} ${n(-w * 0.22)}z`); }).join(""));
+    out.push(temple(272, 642, 178, c, dark, white));
+    out.push(forest([[-26, 672], [60, 676]], [300, 372], 58, dice(23), c.wood, c.wood2, { snow }));
   }
   out.push(line(c.timber2, 5, `M622 680V528`), flags(622, 532, 1003, 500, 40, c, 17));
   out.push(dark > 0.55 ? tent(566, 668, 86, c, dark) : hiker(566, 672, 72, c));
-  out.push(weather(W, phone ? 960 : H, m, dice(24)));
-  out.push(stone(phone ? 1086 : 1110, phone ? 676 : 664, m));
-  if (phone) out.push(sign(822, 926, 500, 206, c, [["ABHIGYAN", 0.59, 112, "name"], ["I BUILD SOFTWARE THAT DECIDES", 0.85, 32, "line"]], { snow: white, top: false }));
-  const now = [PLACE.name, m.temperature == null ? "" : Math.round(m.temperature) + "°C", m.clock].filter(Boolean).join(", ");
-  return picture(box, `A Himalayan valley ${m.clock ? `as it looks right now. ${now}` : "with a train crossing a stone bridge"}. Yellow road sign: Abhigyan, I build software that decides.`, out.join(""), `.train{animation:train 26s linear -7s infinite}@keyframes train{from{transform:none}78%,to{transform:translateX(${n(go)}px)}}`);
-}
-/** A kilometre stone that carries the time and temperature there. */
-function stone(x, y, m) {
-  const { c } = m, w = 118, h = 104, L = x - w / 2;
-  return fill(c.stone2, `M${n(L + 8)} ${y}v${n(-h + 40)}a51 44 0 0 1 ${w} 0V${y}z`) + fill(c.white, `M${n(L)} ${y}v${-h + 44}h${w}V${y}z`) + fill(c.sign, `M${n(L)} ${n(y - h + 44)}a59 44 0 0 1 ${w} 0z`)
-    + words(PLACE.name, x, y - h + 36, 21, c.ink, "stone") + (!m.clock ? words("2050 M", x, y - 22, 26, c.ink, "stone") : m.temperature == null ? words(m.clock, x, y - 24, 24, c.ink, "stone") : words(Math.round(m.temperature) + "°C", x, y - 33, 25, c.ink, "stone") + words(m.clock, x, y - 11, 18, c.ink, "stone"));
+  out.push(weather(W, H + 20, m, dice(24)));
+  out.push(phone ? today(500, 700, 660, 190, m, 1.6) : today(0, H, W, 128, m));
+  const now = [m.temperature == null ? "" : Math.round(m.temperature) + "°C", m.still ? "" : clock(m.date)].filter(Boolean).join(", ");
+  return picture(box, `A Himalayan valley ${m.still ? "" : `as it looks right now, ${now}, `}with a river, a wooden temple, a stone viaduct and a toy train. Under it, today's sky there hour by hour.`, out.join(""), `.train{animation:train 26s linear -7s infinite}@keyframes train{from{transform:none}78%,to{transform:translateX(${n(go)}px)}}.sway{animation:sway 4.5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(6deg) translateY(8px)}}`);
 }

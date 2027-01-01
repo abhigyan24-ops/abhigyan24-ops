@@ -1,6 +1,6 @@
-<p><picture><source media="(max-width: 600px)" srcset="https://abhigyan-valley.vercel.app/valley-phone.svg"><img src="https://abhigyan-valley.vercel.app/valley.svg" width="100%" alt="A Himalayan valley with a river, a stone viaduct and a toy train. Yellow road sign: Abhigyan, I build software that decides."></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="https://abhigyan-valley.vercel.app/valley-phone.svg"><img src="https://abhigyan-valley.vercel.app/valley.svg" width="100%" alt="A Himalayan valley with a river, a wooden temple, a stone viaduct and a toy train. Under it, today's sky there hour by hour, with the time and temperature now."></picture></p>
 
-That is Manali right now. The picture is drawn when you open this page: the sun and the moon are where they really are, and if it snows there, it snows here. The peaks are my last twelve months on GitHub, and a busier month makes a higher one. [How it works](live)
+That is Manali right now, in the Himalayas. The sun, the moon and the weather are the real ones, and the strip along the bottom is today's sky from midnight to midnight. The peaks are my last twelve months on GitHub: a busier month makes a higher one. [How it works](live)
 
 I'm a second-year computer science student at BMSIT in Bengaluru, looking for a **software engineering internship in applied AI or systems**.
 
@@ -8,13 +8,15 @@ I build my bigger projects by directing AI coding agents: I decide what gets bui
 
 **[Portfolio](https://abhigyan-portfolio-delta.vercel.app/)** &nbsp;&nbsp; **[Résumé](https://abhigyan-portfolio-delta.vercel.app/Abhigyan_Resume.pdf)** &nbsp;&nbsp; **[LinkedIn](https://www.linkedin.com/in/abhigyan-318077376/)** &nbsp;&nbsp; **[Email](mailto:abhigyan2447@gmail.com)**
 
-## Four projects, one question each
+## Four projects that make a decision
+
+Each card runs a small version of its project's own rule on made-up data. Come back tomorrow and the trains, the notifications and the complaints will be different.
 
 <p>
-<a href="https://github.com/abhigyan24-ops/Orchestrator"><picture><img src="https://abhigyan-valley.vercel.app/orchestrator.svg" width="408" alt="Orchestrator: can code written by free AI be merged? Walkers reach a rope bridge through two gates, Tests and Review. One crosses, one is sent back."></picture></a>
-<a href="https://github.com/abhigyan24-ops/hunch-attention-twin"><picture><img src="https://abhigyan-valley.vercel.app/hunch.svg" width="408" alt="Hunch: can this notification wait until later? Birds wait on a wire. The one with a one-time code flies to the tent at once."></picture></a>
-<a href="https://github.com/abhigyan24-ops/MetGo"><picture><img src="https://abhigyan-valley.vercel.app/metgo.svg" width="408" alt="MetGo: which trains are fit to run tomorrow? Two run past green signals, one with an expired certificate stays."></picture></a>
-<a href="https://github.com/abhigyan24-ops/26sih264"><picture><img src="https://abhigyan-valley.vercel.app/casenexus.svg" width="408" alt="CaseNexus: are two offices on the same case? Two rivers meet and their paper boats turn out to be the same case."></picture></a>
+<a href="https://github.com/abhigyan24-ops/Orchestrator"><picture><img src="https://abhigyan-valley.vercel.app/orchestrator.svg" width="408" vspace="4" alt="Orchestrator: can code written by free AI be merged? A change goes from writing to tests, review and repair until the tests pass and a model from another family agrees."></picture></a>
+<a href="https://github.com/abhigyan24-ops/hunch-attention-twin"><picture><img src="https://abhigyan-valley.vercel.app/hunch.svg" width="408" vspace="4" alt="Hunch: can this notification wait until later? Four notifications, what showing each would cost your focus, what waiting would cost, and the decision."></picture></a>
+<a href="https://github.com/abhigyan24-ops/MetGo"><picture><img src="https://abhigyan-valley.vercel.app/metgo.svg" width="408" vspace="4" alt="MetGo: which trains can run tomorrow? 25 trains sorted into running, standby, cleaning and workshop. One stays in because its certificate has ended."></picture></a>
+<a href="https://github.com/abhigyan24-ops/26sih264"><picture><img src="https://abhigyan-valley.vercel.app/casenexus.svg" width="408" vspace="4" alt="CaseNexus: are two offices on the same case? Two complaints in different words, with the matching parts marked."></picture></a>
 </p>
 
 - **Orchestrator** is a software team made of free AI models. It plans a feature with you, then writes, tests, reviews and repairs it. [Watch a recorded job](https://abhigyan24-ops.github.io/Orchestrator/) or read about [the experiment that failed](https://github.com/abhigyan24-ops/Orchestrator/blob/HEAD/docs/PICKER.md).
