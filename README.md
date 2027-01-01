@@ -1,6 +1,6 @@
 <p><picture><source media="(max-width: 600px)" srcset="https://abhigyan-valley.vercel.app/valley-phone.svg"><img src="https://abhigyan-valley.vercel.app/valley.svg" width="100%" alt="A film of one day in the mountains above Manali: a river between forests and two snow ranges, from sunrise to a sky full of stars. Under it, a clock that follows the film, and the time and temperature there now."></picture></p>
 
-One day in the Solang valley, above Manali in the Himalayas. The peaks are the real ones, built in 3D from measured heights. The film opens close to the hour it is there now, and the snow changes with the season. [How it works](live)
+The real Solang valley above Manali, built in 3D from measured heights. [How it works](live)
 
 I'm a second-year computer science student at BMSIT in Bengaluru, looking for a **software engineering internship in applied AI or systems**.
 
