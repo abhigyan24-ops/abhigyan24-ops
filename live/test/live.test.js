@@ -60,7 +60,7 @@ test("every picture draws in every season, hour and weather, with or without new
     for (const [name, draw] of Object.entries(pictures)) {
       const svg = draw(m), drawn = svg.replace(/base64,[^"]+/g, "");
       assert.ok(svg.startsWith("<svg") && svg.endsWith("</svg>\n") && !/NaN|undefined|Infinity/.test(drawn), `${name} ${code} ${h}`);
-      assert.ok(svg.length < 4_200_000, `${name} is ${svg.length}`); // the server may send 4.5 MB at most
+      assert.ok(svg.length < 1_900_000, `${name} is ${svg.length}`); // small enough to load quickly; the server may send 4.5 MB at most
     }
   }
 });
