@@ -1,15 +1,15 @@
 # The pictures on my profile
 
-The pictures on my profile page are drawn by the code in this folder each time someone looks at them.
+The pictures on my profile page are put together by the code in this folder each time someone looks at them.
 
-- **Light.** `lib/light.js` works out where the sun and moon are over Manali (32.24° N, 77.19° E) and mixes every colour from that: night, first light, golden hour, day. The moon has its true phase.
-- **Weather.** Clouds, rain, snowfall and snow on the ground come from [Open-Meteo](https://open-meteo.com/).
-- **Mountains.** Twelve peaks for my last twelve months on GitHub, read from the public contribution calendar.
-- **The strip.** `lib/today.js` paints today's sky over Manali from midnight to midnight, with the real sunrise and sunset, and marks where the day is now.
+- **The land.** The mountains in the film are the real ones around the Solang valley, above Manali, built from public elevation data ([Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), one height every 32 metres). The river runs where water would gather on that land, found by following every drop downhill. Trees, rock, snow and mist are made up by rules: cedars stop where it gets too high or too steep, and snow slides off the cliffs.
+- **The light.** `film/land.wgsl` follows a ray for every pixel through the land on a graphics card. The sun takes its true path over Manali, so the first light reaches the same peaks it reaches there. The moon is only placed to look good.
+- **The film.** 288 frames for one day, rendered once for each of four seasons by `film/`. `lib/film.js` changes the order in which the frames are played, without touching the pictures, so the film opens at the one of its 12 key frames nearest to the hour in Manali now.
+- **The bar.** The time and temperature there now, and today's sunrise and sunset. The dot runs along with the film. The temperature comes from [Open-Meteo](https://open-meteo.com/), and under heavy cloud, rain or snow the film turns duller.
 - **The project cards.** `lib/cards.js` runs a small version of each project's rule on made-up data. MetGo gets a new fleet of 25 trains every day, Hunch gets new notifications every hour and weighs them with its [real formula](https://github.com/abhigyan24-ops/hunch-attention-twin/blob/HEAD/docs/DECISION_POLICY.md), and CaseNexus and Orchestrator change daily. The pairs of complaints on the CaseNexus card are written by hand, without its matching model.
-- **No scripts in the picture.** GitHub does not run any, so everything that moves is a CSS animation inside an SVG. It stands still for people who ask for reduced motion.
+- **No scripts in the picture.** GitHub does not run any. The film is an animated AVIF inside an SVG, and everything else that moves is CSS. People who ask for reduced motion get a still picture of the same hour, and so does a browser that cannot play the film.
 
-If the weather or the calendar does not answer, the picture is drawn without it. `npm test` checks the sun and moon against known dates, checks the cards' decisions, and draws every picture in every weather. `npm run stills` writes the copies in `../art`, which work without a server.
+If the weather does not answer, the picture is drawn without it. `npm test` checks the sun against known dates, checks that the film keeps every frame wherever it starts, checks the cards' decisions, and draws every picture in every season. `npm run stills` writes the copies in `../art`, which work without a server.
 
 The lettering is outlined from [Mona Sans](https://github.com/github/mona-sans), under the SIL Open Font License 1.1.
 

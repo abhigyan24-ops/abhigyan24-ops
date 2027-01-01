@@ -1,6 +1,6 @@
-<p><picture><source media="(max-width: 600px)" srcset="https://abhigyan-valley.vercel.app/valley-phone.svg"><img src="https://abhigyan-valley.vercel.app/valley.svg" width="100%" alt="A Himalayan valley with a river, a wooden temple, a stone viaduct and a toy train. Under it, today's sky there hour by hour, with the time and temperature now."></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="https://abhigyan-valley.vercel.app/valley-phone.svg"><img src="https://abhigyan-valley.vercel.app/valley.svg" width="100%" alt="A film of one day in the mountains above Manali: a river between forests and two snow ranges, from sunrise to a sky full of stars. Under it, the time and temperature there now."></picture></p>
 
-That is Manali right now, in the Himalayas. The sun, the moon and the weather are the real ones, and the strip along the bottom is today's sky from midnight to midnight. The peaks are my last twelve months on GitHub: a busier month makes a higher one. [How it works](live)
+One day in the Solang valley, above Manali in the Himalayas. The peaks are the real ones, built in 3D from measured heights. The film opens close to the hour it is there now, and the snow changes with the season. [How it works](live)
 
 I'm a second-year computer science student at BMSIT in Bengaluru, looking for a **software engineering internship in applied AI or systems**.
 

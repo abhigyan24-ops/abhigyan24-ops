@@ -1,5 +1,5 @@
 // Four projects, four small machines. Each card runs its project's own rule on made-up data that changes by itself.
-import { clock } from "./today.js";
+import { clock } from "./light.js";
 import { dice, fill, line, n, wide, words } from "./shapes.js";
 
 const W = 720, H = 600, L = 44, R = W - L;
