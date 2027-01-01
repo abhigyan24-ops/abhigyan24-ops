@@ -43,8 +43,8 @@ test("the film opens near the right hour and keeps every frame", () => {
   // what a player would read: for each frame, its place in the file and its length
   const u32 = (b, i) => b.readUInt32BE(i), spot = (b, name) => b.indexOf(name, 0, "latin1") + 4;
   const play = (b) => { const c = spot(b, "stco") + 8, s = spot(b, "stsz") + 12, out = []; for (let g = 0; g < u32(b, c - 4); g++) { let p = u32(b, c + 4 * g); for (let f = 0; f < 24; f++) { const size = u32(b, s + 4 * (g * 24 + f)); out.push(`${p}+${size}`); p += size; } } return out; };
-  for (const name of ["winter", "spring", "summer", "autumn"]) {
-    const film = readFileSync(new URL(`../films/${name}.avif`, import.meta.url)), h = hours(name), before = play(film);
+  for (const name of ["winter", "spring", "summer", "autumn"]) for (const size of ["wide", "phone"]) {
+    const film = readFileSync(new URL(`../films/${name}-${size}.avif`, import.meta.url)), h = hours(name), before = play(film);
     assert.equal(h.length, 288); assert.equal(before.length, 288); assert.ok(film.length < 2_700_000);
     for (let hour = 0; hour < 24; hour += 0.25) { const d = Math.abs(h[opening(name, hour) * 24] - hour); assert.ok(Math.min(d, 24 - d) < (hour > 6 && hour < 18 ? 1.2 : 2.3), `${name} ${hour}`); }
     for (let k = 0; k < 12; k++) {
